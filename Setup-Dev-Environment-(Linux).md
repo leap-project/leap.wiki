@@ -1,3 +1,4 @@
+## Getting Started
 Before getting Leap installed you need to have Python 3.7 and Golang 1.10 installed. A good guide on how to get Golang up and running can be found [here](https://golang.org/doc/code.html). For Python, you can use a distribution such as [Anaconda](https://www.anaconda.com/distribution/#download-section).
 
 #### Protoc compiler and runtime
@@ -30,10 +31,10 @@ The compiler plugin for Go will be installed in `$GOPATH/bin`. Unless you have a
 export PATH=$PATH:$GOPATH/bin
 ```
 
-#### Cloning LEAP
+### Cloning LEAP
 The next step is to clone the LEAP repository in your computer. You can do this by navigating to your GOPATH and running `git clone https://github.com/bestchai/leap.git`in the terminal.
 
-#### Go packages
+### Go packages
 We need to install the packages used by our Go programs. To install the packages, run the following commands in your terminal:
 ```
 go get -u github.com/golang/protobuf/protoc-gen-go
@@ -44,7 +45,7 @@ go get -u golang.org/x/crypto/bcrypt
 go get -u github.com/dgrijalva/jwt-go
 ```
 
-#### Python packages
+### Python packages
 We also need to install the necessary python packages. The packages to be installed are below:
 ```
 pip install pandas 
@@ -101,3 +102,5 @@ The cloud algo receives the results from all the sites through the coordinator. 
 python -m cloudalgo_main -config=../config/cloudalgo_config.json
 ```
 `config`: The path to the config file of the cloud algo.    
+
+To learn how to configure your LEAP system, visit [Configure LEAP](https://github.com/leap-project/leap/wiki/Configure-LEAP)
