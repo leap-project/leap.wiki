@@ -1,4 +1,4 @@
-Now that you have set up the infrastructure, you can start using Leap. Below we have a simple example on how to count the number of patients on each hospital site that are older than 50 and have a bmi of less than 25.
+Once you have set up the infrastructure, you can start using Leap. Below we have a simple example on how to count the number of patients on each hospital site that are older than 50 and have a bmi of less than 25.
 ```python
 import LeapApi.leap_fn as leap_fn
 import LeapApi.leap as leap
