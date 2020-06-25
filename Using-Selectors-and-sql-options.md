@@ -27,4 +27,4 @@ selector = {
 }
 ```
 
-Here, `sql_options` can contain any object that the SQL generator function will require. This will also be validated at the coordinator level.
+Here, `sql_options` can contain any object that the [SQL generator function](https://github.com/leap-project/leap/wiki/SQL-Generators-for-REDCap) will require.
