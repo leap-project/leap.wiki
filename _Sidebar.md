@@ -4,3 +4,8 @@
    * [macOS](https://github.com/leap-project/leap/wiki/Setup-Dev-Environment-(macOS))
 * [Configure LEAP](https://github.com/leap-project/leap/wiki/Configure-LEAP)
 * [API Usage](https://github.com/leap-project/leap/wiki/API-Usage)
+* Connecting to REDCap
+   * [Setting Up]
+   * [SQL Generators](https://github.com/leap-project/leap/wiki/SQL-Generators-for-REDCap)
+
+
