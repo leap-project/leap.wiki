@@ -7,7 +7,8 @@
 * Connecting to REDCap
    * [Setting Up](https://github.com/leap-project/leap/wiki/Setup-a-REDCap-Connection)
    * [REDCap External Module APIs](https://github.com/leap-project/leap/wiki/REDCap-External-Module-APIs)
-   * [Using Selectors]()
    * [SQL Generators](https://github.com/leap-project/leap/wiki/SQL-Generators-for-REDCap)
+   * [Selectors and sql-options](https://github.com/leap-project/leap/wiki/Selectors-and-sql-options)
+
 
 
