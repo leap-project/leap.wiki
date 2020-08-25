@@ -7,7 +7,7 @@ POST /?type=module&prefix=leap_connector&page=getData
 ```
 With form-data:
 ```
-{'auth': self.config["redcap_auth"], 'filters': filter_logic, 'fields': selected_fields}
+{'auth': self.config["redcap_auth"], 'pid': project_id, 'filters': filter_logic, 'fields': selected_fields}
 ```
 
 #### getQueryResult: 
