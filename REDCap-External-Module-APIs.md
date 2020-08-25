@@ -3,7 +3,7 @@
 Internally uses REDCap::getData() API function to get results
 
 ```
-POST /?type=module&prefix=leap_connector&page=getData
+POST /?type=module&prefix=leap_connector&NOAUTH&page=getData
 ```
 With form-data:
 ```
@@ -13,7 +13,7 @@ With form-data:
 #### getQueryResult: 
 This accepts an SQL query that will run on REDCap::query() and the results are returned without any modification
 ```
-POST /?type=module&prefix=leap_connector&page=getQueryResult
+POST /type=module&prefix=leap_connector&NOAUTH&page=getQueryResult
 ```
 With form-data:
 ```
