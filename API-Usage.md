@@ -1,19 +1,40 @@
-Once you have set up the infrastructure, you can start using Leap. Below we have a simple example on how to count the number of patients on each hospital site that are older than 50 and have a bmi of less than 25.
+Once you have set up the infrastructure, you can start using LEAP. 
+
+Unlike the usual HTTP-based API, LEAP's API is a way to code your own algorithms to run it in a federated manner. You can use the API in two ways:
+## 1. Predefined functions: 
+
+If the function you want to use is already defined in the Leap API, you can import it and use it directly. The following is an example of using a predefined function for count ("COUNT_ALGO").
+
+Below we have a simple example on how to count the number of patients on each hospital site that are older than 50 and have a bmi of less than 25.
 ```python
-import LeapApi.leap_fn as leap_fn
-import LeapApi.leap as leap
+import sys
+sys.path.append("../")
+import api.leap as leap
+import api.leap_fn as leap_fn
+import api.register.user.registration as user_reg
+from proto import computation_msgs_pb2
 
-predef_count = leap_fn.PredefinedFunction(algo_code=codes.COUNT_ALGO)
+def predef_count_selector():
+    leap_predef = leap_fn.PredefinedFunction(computation_msgs_pb2.AlgoCodes.COUNT_ALGO)
+    selector = {"type": "default", "filter": "[age] > 50 and [bmi] < 25", "useLocalData": False}
+    leap_predef.selector = selector
+    return leap_predef
 
-selector = "[age] > 50 and [bmi] < 25"
-predef_count.selector = selector
+def distributed(sites, auth_token):
+    leap_fn = predef_count_selector()
+    dist_leap = leap.DistributedLeap(leap_fn, "127.0.0.1:50000", auth_token)
+    print(dist_leap.get_result(sites))
 
-dist_leap = leap.DistributedLeap(predef_count)
-result = dist_leap.get_result()
-
+if __name__ == "__main__":
+    user_reg.register_user("TestUser2", "1234561", "127.0.0.1:50000")
+    auth_res = user_reg.authenticate_user("TestUser", "123456", "127.0.0.1:50000")
+    distributed([1], auth_res.token)
 ```
 
-You can also write your own algorithms. To create an algorithm, that counts the number of patients on each site you need to write the 8 abstract functions of Leap. For example:
+## 2. Writing your own algorithm
+
+To create an algorithm, that counts the number of patients on each site you need to write the 8 abstract functions of Leap. For example:
+
 ```python
 import pdb
 import json
@@ -84,19 +105,25 @@ def init_state_fn():
 
 Now just send those functions over to Leap and get the result:
 ```python
-udf_count = leap_fn.UDF()
 
-selector = "[age] > 50 and [bmi] < 25"
-udf_count.selector = selector
-udf_count.map_fns = map_fns
-udf_count.update_fns = update_fns
-udf_count.agg_fns = agg_fns
-udf_count.choice_fn = choice_fn
-udf_count.stop_fn = stop_fn
-udf_count.dataprep_fn = dataprep_fn
-udf_count.postprocessing_fn = postprocessing_fn
-udf_count.init_state_fn = init_state_fn
 
-dist_leap = leap.DistributedLeap(udf_count)
-result = dist_leap.get_result()
+def distributed(sites, auth_token):
+    udf_count = leap_fn.UDF()
+    selector = {"type": "default", "filter": "[age] > 50 and [bmi] < 25", "useLocalData": False}
+    udf_count.selector = selector
+    udf_count.map_fns = map_fns
+    udf_count.update_fns = update_fns
+    udf_count.agg_fns = agg_fns
+    udf_count.choice_fn = choice_fn
+    udf_count.stop_fn = stop_fn
+    udf_count.dataprep_fn = dataprep_fn
+    udf_count.postprocessing_fn = postprocessing_fn
+    udf_count.init_state_fn = init_state_fn
+    dist_leap = leap.DistributedLeap(udf_count, "127.0.0.1:50000", auth_token)
+    print(dist_leap.get_result(sites))
+
+if __name__ == "__main__":
+    user_reg.register_user("TestUser2", "1234561", "127.0.0.1:50000")
+    auth_res = user_reg.authenticate_user("TestUser", "123456", "127.0.0.1:50000")
+    distributed([1], auth_res.token)
 ```
