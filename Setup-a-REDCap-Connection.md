@@ -9,11 +9,14 @@ With the help of administrative access to your REDCap instance, do the following
 #### Enable module:
 1. In REDCap, go to the External Modules section of your system wide control panel
 2. Enable the LEAP Connector module
+3. LEAP's module requires access to all projects. Open LEAPConnector's Config and give it the permission.
 
 #### Generate an auth token:
 1. In LEAP Connector's configuration, click on Generate button
-2. _Close_ the settings window **(do NOT save)**
-3. Open the config again, you will see the LEAP Auth Token text box populated with the token, which you can copy
+<img src="https://github.com/leap-project/LEAP-REDCap-External-Module/blob/master/images/config.png" width="50%">
+
+2. You can now visit the LEAP External Module page (under External Modules in the Control Center sidebar) to access your auth key:
+<img src="https://github.com/leap-project/LEAP-REDCap-External-Module/blob/master/images/EMpage.png" width="80%">
 
 ## Connect your LEAP site
 
