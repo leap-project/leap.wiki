@@ -12,7 +12,7 @@ With the help of administrative access to your REDCap instance, do the following
 
 #### Generate an auth token:
 1. In LEAP Connector's configuration, click on Generate button
-2. Close the settings window (don't save the settings)
+2. _Close_ the settings window **(do NOT save)**
 3. Open the config again, you will see the LEAP Auth Token text box populated with the token, which you can copy
 
 ## Connect your LEAP site
@@ -21,6 +21,7 @@ You can connect to REDCap by adding the following to your Site Algo configuratio
 ```
 "redcap_url": "<REDCap URL>/api",
 "redcap_auth": "<AUTH TOKEN>",
+"redcap_pid": <Project ID of REDCap>,
 "csv_true": "0",
 ```
 
