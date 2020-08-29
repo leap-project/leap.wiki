@@ -2,6 +2,8 @@
 
 A selector defines criteria on which data is selected (from any data source) and is a part of the LEAP API.
 
+You can find examples of these being used: [API Examples](https://github.com/leap-project/leap/tree/master/api)
+
 There are three main types of selectors:
 
 #### 1. Simple selector
