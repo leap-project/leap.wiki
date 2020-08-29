@@ -1,6 +1,6 @@
 The Selector Verification API on LEAP provides a way to use custom verification functions from each site for `sql-options`. 
 
-The REDCap External Module enables data retrieval using SQL queries. To enable that, site administrators can write custom SQL Generator functions based on this: https://github.com/leap-project/leap/wiki/SQL-Generators-for-REDCap
+The REDCap External Module enables data retrieval using SQL queries. To enable that, site administrators can write custom SQL Generator functions and accompanying validation functions, based on [SQL Generators](https://github.com/leap-project/leap/wiki/SQL-Generators-for-REDCap)
 
 To verify a selector, you can simply write a new python script in the API, that uses the same distributed architecture as the rest of LEAP. An example of selector verification is:
 
