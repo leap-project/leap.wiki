@@ -32,4 +32,4 @@ selector = {
 }
 ```
 
-Here, `sql_options` can contain any object that the [SQL generator function](https://github.com/leap-project/leap/wiki/SQL-Generators-for-REDCap) will require.
+Here, `sql_options` can contain any object that the [SQL generator function](https://github.com/leap-project/leap/wiki/SQL-Generators-for-REDCap) will require. Since sql_options can be complex, you can run [Selector Verification](https://github.com/leap-project/leap/wiki/Selector-Verification-API) first.
