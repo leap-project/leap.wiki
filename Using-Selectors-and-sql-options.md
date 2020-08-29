@@ -13,15 +13,18 @@ selector = "[field1] = 1 and [field2] < 1960"
 ```
 selector = {
 "type": "default",  
+"useLocalData": True,
 "filter": "[field1] = 1 and [field2] < 1960",
 "fields": ["field3", "field4"] or "field5"
 }
 ```
+The `useLocalData` option will allow Site Algo to save a copy of the obtained data in the first iteration so that in can be used in future iterations without re-loading the dataset from REDCap (or CSV).
 
 #### 3. Selector for `getQueryResult` REDCap endpoint
 ``` 
 selector = {
 "type": "sql", 
+"useLocalData": True,
 "sql_func": "count", 
 "sql_options": {...}
 }
